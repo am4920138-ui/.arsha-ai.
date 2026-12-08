@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARSHA AI</title>
+<style>
+body{margin:0;background:#07111f;color:#eaf7ff;font-family:sans-serif;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:600px;padding:20px;display:flex;flex-direction:column}
+header{text-align:center;padding:24px}
+.orb{width:76px;height:76px;margin:auto;border:2px solid #35d9ff;border-radius:50%;display:grid;place-items:center;color:#35d9ff;font-size:28px;box-shadow:0 0 28px #159dca66}
+h1{color:#35d9ff;letter-spacing:4px}
+.status,footer{color:#8ca9bf;text-align:center}
+#chat{flex:1;min-height:260px;background:#101e30;border:1px solid #21374d;border-radius:18px;padding:16px;white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{flex:1;min-width:0;background:#13243a;color:white;border:1px solid #2c4a65;border-radius:12px;padding:14px;font-size:16px}
+button{background:#35d9ff;color:#06111c;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:bold}
+footer{padding:14px;font-size:12px}
+
+/* JARVIS cinematic visual upgrade */
+body {
+  background:
+    radial-gradient(ellipse at 50% 18%, #103b58 0%, #07111f 45%, #020711 100%);
+  background-attachment: fixed;
+}
+.app { position: relative; isolation: isolate; }
+header { padding: 30px 24px; }
+.orb {
+  position: relative;
+  width: 100px; height: 100px;
+  border: 2px solid #65efff;
+  border-radius: 50%;
+  background: radial-gradient(circle, #35d9ff33 0%, #06111c 68%);
+  box-shadow: 0 0 18px #35d9ff99, inset 0 0 22px #35d9ff66;
+  animation: orbPulse 2.6s ease-in-out infinite;
+}
+.orb::before, .orb::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border: 1px solid #35d9ff99;
+  border-radius: 50%;
+  animation: ringSpin 6s linear infinite;
+}
+.orb::after {
+  inset: -18px;
+  border-color: #8c7bff88;
+  border-style: dashed;
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+h1 {
+  text-shadow: 0 0 12px #35d9ff99, 0 0 28px #159dca66;
+  animation: titleGlow 3s ease-in-out infinite;
+}
+#chat {
+  background: #081726cc;
+  border-color: #35d9ff55;
+  box-shadow: 0 0 22px #159dca22, inset 0 0 20px #02071188;
+  backdrop-filter: blur(12px);
+}
+input { border-color: #35d9ff55; }
+input:focus {
+  outline: none;
+  border-color: #35d9ff;
+  box-shadow: 0 0 14px #35d9ff44;
+}
+button {
+  box-shadow: 0 0 14px #35d9ff44;
+  transition: transform .2s, box-shadow .2s;
+}
+button:active { transform: scale(.96); }
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 18px #35d9ff88, inset 0 0 22px #35d9ff55; }
+  50% { transform: scale(1.05); box-shadow: 0 0 34px #35d9ffcc, inset 0 0 30px #35d9ff99; }
+}
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+@keyframes titleGlow {
+  0%, 100% { text-shadow: 0 0 10px #35d9ff66; }
+  50% { text-shadow: 0 0 24px #35d9ffcc; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb, .orb::before, .orb::after, h1 { animation: none; }
+}
+
+
+/* JARVIS typing effect */
+#chat.typing {
+  text-shadow: 0 0 8px #35d9ff55;
+  border-color: #35d9ff88;
+}
+#chat.typing::after {
+  content: "▋";
+  color: #35d9ff;
+  animation: cursorBlink .7s steps(1) infinite;
+}
+@keyframes cursorBlink {
+  50% { opacity: 0; }
+}
+
+
+/* JARVIS STARK HUD */
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  color: #d9f7ff;
+  background:
+    radial-gradient(ellipse at 50% 38%, #073451 0%, #041421 42%, #01050b 100%);
+  background-attachment: fixed;
+}
+.app {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  padding: 18px clamp(12px, 3vw, 36px);
+  gap: 18px;
+}
+header {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  text-align: right;
+  gap: 18px;
+  padding: 18px 24px;
+  border: 1px solid #22c8ff55;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #071b2beF, #06101ccc);
+  box-shadow: 0 0 28px #00bfff18, inset 0 0 22px #00bfff0b;
+}
+.orb {
+  width: 76px;
+  height: 76px;
+  margin: auto;
+  font-size: 30px;
+  color: #baf6ff;
+  border: 2px solid #48dcff;
+  background: radial-gradient(circle, #1bbde955, #041522 70%);
+  box-shadow: 0 0 24px #13cfff88, inset 0 0 20px #13cfff55;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(25px, 5vw, 42px);
+  letter-spacing: 5px;
+}
+.status {
+  text-align: right;
+  color: #80cce7;
+}
+#chat {
+  flex: 1;
+  min-height: 280px;
+  max-height: 48vh;
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid #23cfff66;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 0%, #0d345055, transparent 60%),
+    #03101deF;
+  box-shadow: 0 0 26px #00bfff1a, inset 0 0 30px #00bfff0c;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  backdrop-filter: blur(14px);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #27cfff88;
+  border-radius: 20px;
+  background: #03111deF;
+  box-shadow: 0 0 25px #00bfff20;
+}
+input {
+  flex: 1 1 180px;
+  min-height: 52px;
+  border-radius: 14px;
+  border: 1px solid #2cbde866;
+  background: #071b2b;
+  color: #e8fbff;
+}
+input::placeholder { color: #75a9bf; }
+button {
+  min-height: 50px;
+  border: 1px solid #48dcff99;
+  border-radius: 14px;
+  color: #c9f7ff;
+  background: linear-gradient(145deg, #0b4966, #062035);
+  box-shadow: 0 0 14px #12bfff22;
+}
+button:active { transform: scale(.96); }
+#mic { background: linear-gradient(145deg, #087da0, #07344e); }
+footer {
+  border-top: 1px solid #1bbbe933;
+  color: #5e9bb7;
+  letter-spacing: 2px;
+}
+@media (min-width: 800px) {
+  .app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-rows: auto minmax(300px, 1fr) auto auto;
+    align-content: stretch;
+  }
+  header { grid-column: 1 / -1; }
+  #chat { grid-column: 1; grid-row: 2; max-height: none; }
+  .controls { grid-column: 1; grid-row: 3; }
+  footer { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .app { padding: 10px; gap: 13px; }
+  header { grid-template-columns: 65px 1fr; padding: 14px 10px; gap: 12px; }
+  .orb { width: 58px; height: 58px; font-size: 24px; }
+  h1 { letter-spacing: 3px; }
+  #chat { min-height: 260px; padding: 16px; }
+  .controls { padding: 9px; }
+  button { padding: 11px 13px; }
+}
+
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 12px;
+}
+.quick-actions .quick {
+  flex: 1 1 130px;
+  padding: 12px 10px;
+  font-size: 13px;
+  color: #a9efff;
+  background: linear-gradient(135deg, #0a3048, #061626);
+  border: 1px solid #2bcfff66;
+  border-radius: 12px;
+}
+.quick-actions .quick:active {
+  background: #0d4b68;
+}
+
+
+/* JARVIS_FINAL_REACTOR */
+body {
+  background:
+    radial-gradient(ellipse at 50% 25%, #103d60 0%, transparent 42%),
+    radial-gradient(ellipse at 10% 90%, #082c45 0%, transparent 40%),
+    #020711 !important;
+}
+.app {
+  border: 1px solid #2bdcff55 !important;
+  box-shadow: 0 0 35px #00bfff18, inset 0 0 35px #00bfff08 !important;
+  position: relative;
+  overflow: hidden;
+}.orb, .hud-core {
+  filter: drop-shadow(0 0 14px #00d9ff88);
+}
+.hud-ring {
+  border-color: #35dcff99 !important;
+  box-shadow: 0 0 16px #00cfff22, inset 0 0 12px #00cfff18;
+}
+.hud-panel {
+  background: linear-gradient(135deg, #0b2940dd, #06111eee) !important;
+  border: 1px solid #38dfff55 !important;
+  box-shadow: inset 0 0 20px #00bfff0b, 0 0 15px #00cfff0b;
+  transition: .25s ease;
+}
+.hud-panel:hover {
+  transform: translateY(-3px);
+  border-color: #65f4ff !important;
+  box-shadow: 0 0 22px #00d9ff22;
+}
+#chat {
+  border-color: #35dfff66 !important;
+  box-shadow: inset 0 0 24px #00cfff0a, 0 0 20px #00cfff0b;
+}
+button {
+  transition: transform .18s ease, box-shadow .18s ease !important;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px #00d9ff55 !important;
+}
+input:focus {
+  border-color: #35e8ff !important;
+  box-shadow: 0 0 15px #00d9ff33 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; }
+}
+
+
+/* JARVIS_ROBOT_HEAD_V2 */
+.robot-stage{width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;margin:24px auto;position:relative}
+.robot-head{position:relative;width:210px;height:230px;border:2px solid #42eaff;border-radius:48% 48% 42% 42%;background:linear-gradient(140deg,#8db8c9,#183d54 28%,#061321 55%,#32657c 80%,#07111c);box-shadow:0 0 25px #00cfff77,inset 0 0 25px #00dfff55;clip-path:polygon(12% 0,88% 0,100% 20%,96% 76%,75% 100%,25% 100%,4% 76%,0 20%);overflow:hidden}
+.robot-forehead{position:absolute;top:20px;left:0;width:100%;text-align:center;font-size:11px;letter-spacing:3px;color:#91f7ff;text-shadow:0 0 10px #00dfff}
+.robot-brow{position:absolute;top:77px;left:38px;width:134px;height:3px;background:#6aefff;box-shadow:0 0 10px #00dfff}
+.robot-eyes{position:absolute;top:87px;left:32px;width:146px;display:flex;justify-content:space-between}
+.robot-eyes i{display:block;width:48px;height:13px;background:#9effff;clip-path:polygon(0 0,100% 15%,82% 100%,15% 100%);box-shadow:0 0 18px #00eaff}
+.robot-nose{position:absolute;top:101px;left:99px;width:12px;height:37px;border-left:2px solid #66eaff;border-bottom:2px solid #66eaff;transform:skew(-10deg)}
+.robot-jaw{position:absolute;left:44px;top:146px;width:122px;height:55px;border:2px solid #48dcf5;border-radius:12px 12px 28px 28px;background:linear-gradient(#142d40,#020812);box-shadow:inset 0 0 16px #00dfff44}
+.robot-mouth{position:absolute;left:15px;top:13px;width:88px;height:20px;display:flex;align-items:center;justify-content:space-around;border:1px solid #55eaff;background:#020812;box-shadow:0 0 10px #00cfff55;overflow:hidden}
+.robot-mouth span{height:12px;width:2px;background:#6ff7ff}
+.robot-stage.speaking .robot-mouth{animation:robotJawMove .15s infinite alternate}
+.robot-stage.speaking .robot-jaw{box-shadow:inset 0 0 22px #00dfff88,0 0 16px #00dfff55}
+.robot-ear{position:absolute;top:91px;width:15px;height:52px;background:#1a4b63;border:2px solid #4ae8ff;box-shadow:0 0 12px #00cfff}
+.robot-ear.left{left:8px}.robot-ear.right{right:8px}
+.robot-caption{color:#69eaff;font-size:11px;letter-spacing:2px;text-align:center}
+.robot-caption span{letter-spacing:0}
+@keyframes robotJawMove{from{height:5px}to{height:28px}}
+@media(prefers-reduced-motion:reduce){.robot-stage.speaking .robot-mouth{animation:none}}
+
+
+/* JARVIS_IMAGE_SUPPORT_V1 */
+.image-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+#imageName{font-size:12px;color:#72eaff;overflow-wrap:anywhere}
+#imagePreview{max-width:180px;max-height:180px;object-fit:contain;border:1px solid #42eaff;border-radius:12px;margin:10px 0;box-shadow:0 0 14px #00cfff55}
+\n
+.camera-tools { margin: 14px 0; }
+#cameraPreview {
+  width: 100%; max-height: 300px; object-fit: cover;
+  border: 1px solid #42eaff; border-radius: 14px;
+  margin: 10px 0;
+}
+#cameraPreview[hidden] { display: none; }
+.camera-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.camera-buttons button { flex: 1 1 110px; }
+
+
+.vision-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 12px auto;
+}
+#cameraPreview {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+#faceOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.vision-status {
+  text-align: center;
+  font-size: 13px;
+  margin: 8px;
+}
+\n
+/* ARSHA_ROBOT_LIVE_FACE_V1 */
+.robot-head {
+  transition: filter .4s, transform .4s;
+}
+.robot-eyes {
+  animation: robotLook 6s ease-in-out infinite;
+  transform-origin: center;
+}
+.robot-eyes i {
+  transform-origin: center;
+  animation: robotBlink 5s infinite;
+  transition: all .3s;
+}
+.robot-eyes i:nth-child(2) {
+  animation-delay: .12s;
+}
+.robot-brow {
+  transition: all .3s;
+}
+.robot-mouth {
+  border-radius: 5px 5px 18px 18px;
+  transition: all .2s;
+}
+.robot-mouth span {
+  box-shadow: 0 0 8px #00eaff;
+}
+.robot-stage.speaking .robot-mouth {
+  animation: robotTalking .18s infinite alternate;
+}
+.robot-stage.speaking .robot-mouth span {
+  animation: robotVoice .18s infinite alternate;
+}
+.robot-stage.happy .robot-eyes i {
+  height: 7px;
+  border-radius: 50%;
+  transform: scaleY(.7);
+}
+.robot-stage.happy .robot-mouth {
+  border-radius: 5px 5px 20px 20px;
+}
+.robot-stage.surprised .robot-eyes i {
+  height: 23px;
+  border-radius: 50%;
+  clip-path: none;
+}
+.robot-stage.surprised .robot-mouth {
+  width: 35px;
+  height: 28px;
+  left: 41px;
+  border-radius: 50%;
+}
+.robot-stage.thinking .robot-brow {
+  transform: rotate(-9deg);
+}
+.robot-stage.thinking .robot-eyes {
+  transform: translateY(5px);
+  animation: none;
+}
+.robot-stage.thinking .robot-mouth {
+  width: 35px;
+  left: 41px;
+  border-radius: 50%;
+}
+@keyframes robotLook {
+  0%, 15%, 100% { transform: translateX(0); }
+  25%, 40% { transform: translateX(-9px); }
+  55%, 70% { transform: translateX(8px); }
+}
+@keyframes robotBlink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(.08); }
+}
+@keyframes robotTalking {
+  from { height: 5px; }
+  to { height: 28px; }
+}
+@keyframes robotVoice {
+  from { height: 4px; }
+  to { height: 15px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .robot-eyes, .robot-eyes i,
+  .robot-stage.speaking .robot-mouth,
+  .robot-stage.speaking .robot-mouth span {
+    animation: none;
+  }
+}
+
+
+/* ARSHA_ROBOT_EXTRA_ANIMATIONS_V1 */
+
+.robot-head {
+  animation: arshaHeadIdle 4s ease-in-out infinite;
+}
+
+.robot-eyes i {
+  filter: drop-shadow(0 0 5px #00eaff);
+  animation-name: robotBlink, arshaEyeGlow;
+  animation-duration: 5s, 2s;
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+.robot-brow {
+  animation: arshaBrowIdle 4s ease-in-out infinite;
+}
+
+.robot-ear {
+  animation: arshaEarGlow 2.5s ease-in-out infinite alternate;
+}
+
+.robot-stage.speaking .robot-head {
+  animation: arshaHeadTalk .35s ease-in-out infinite alternate;
+}
+
+.robot-stage.speaking .robot-eyes i {
+  filter: drop-shadow(0 0 12px #00ffff);
+}
+
+.robot-stage.happy .robot-head {
+  filter: brightness(1.15) drop-shadow(0 0 12px #00eaff);
+}
+
+.robot-stage.surprised .robot-head {
+  animation: arshaSurprise .5s ease-in-out;
+}
+
+@keyframes arshaHeadIdle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes arshaHeadTalk {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-3px) rotate(1deg); }
+}
+
+@keyframes arshaEyeGlow {
+  0%, 100% { filter: drop-shadow(0 0 3px #00eaff); }
+  50% { filter: drop-shadow(0 0 11px #00ffff); }
+}
+
+@keyframes arshaBrowIdle {
+  0%, 85%, 100% { transform: translateY(0); }
+  90% { transform: translateY(-2px); }
+}
+
+@keyframes arshaEarGlow {
+  from { box-shadow: 0 0 5px #00dfff66; }
+  to { box-shadow: 0 0 16px #00dfffcc; }
+}
+
+@keyframes arshaSurprise {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.025); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-head, .robot-brow, .robot-ear {
+    animation: none !important;
+  }
+}
+
+
+/* ARSHA_HOLOGRAM_V2 */
+
+.robot-stage::before,
+.robot-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 112px;
+  width: 250px;
+  height: 250px;
+  border: 1px dashed #00eaff88;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: arshaOrbit 12s linear infinite;
+}
+
+.robot-stage::after {
+  width: 235px;
+  height: 235px;
+  border: 2px solid transparent;
+  border-top-color: #00f5ff;
+  border-bottom-color: #008cff;
+  box-shadow: 0 0 14px #00dfff55;
+  animation: arshaOrbitReverse 5s linear infinite;
+}
+
+.robot-head {
+  z-index: 1;
+}
+
+.robot-caption {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 10px #00eaff;
+}
+
+.robot-head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 100%;
+  height: 3px;
+  background: #aaffff;
+  box-shadow: 0 0 12px 4px #00eaff;
+  opacity: .8;
+  animation: arshaFaceScan 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.robot-stage.speaking::before {
+  border-color: #00ffff;
+  box-shadow: 0 0 18px #00eaffaa;
+  animation-duration: 3s;
+}
+
+.robot-stage.speaking .robot-head {
+  filter: brightness(1.3) drop-shadow(0 0 15px #00eaff);
+}
+
+.robot-stage.speaking .robot-ear {
+  box-shadow: 0 0 20px #00ffff;
+}
+
+@keyframes arshaOrbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes arshaOrbitReverse {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes arshaFaceScan {
+  0% { top: 5px; opacity: 0; }
+  15% { opacity: .9; }
+  85% { opacity: .9; }
+  100% { top: 220px; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-stage::before,
+  .robot-stage::after,
+  .robot-head::before {
+    animation: none !important;
+  }
+}
+
+
+/* ARSHA_100_STATES_CSS_V1 */
+.robot-stage .robot-head {
+  rotate: var(--ar-head-tilt);
+  scale: var(--ar-head-scale);
+  transition: rotate .4s ease, scale .4s ease, filter .4s ease;
+}
+
+.robot-stage {
+  --ar-eye-height: 13px;
+  --ar-eye-scale: 1;
+  --ar-mouth-width: 88px;
+  --ar-mouth-height: 20px;
+  --ar-mouth-radius: 5px 5px 18px 18px;
+  --ar-brow-angle: 0deg;
+  --ar-glow: #00eaff;
+  --ar-brightness: 1;
+  --ar-saturation: 1;
+  --ar-head-scale: 1;
+  --ar-head-tilt: 0deg;
+  transition: filter .5s ease;
+  filter: brightness(var(--ar-brightness)) saturate(var(--ar-saturation));
+}
+
+.robot-eyes i {
+  height: var(--ar-eye-height);
+  transform: scaleY(var(--ar-eye-scale));
+  box-shadow: 0 0 12px var(--ar-glow);
+  transition: height .35s, transform .35s, box-shadow .35s;
+}
+
+.robot-mouth {
+  width: var(--ar-mouth-width);
+  height: var(--ar-mouth-height);
+  border-radius: var(--ar-mouth-radius);
+  box-shadow: 0 0 12px var(--ar-glow);
+  transition: width .35s, height .35s, border-radius .35s;
+}
+
+.robot-mouth span {
+  box-shadow: 0 0 9px var(--ar-glow);
+  transition: background .3s, box-shadow .3s;
+}
+
+.robot-brow {
+  transition: transform .35s, filter .35s;
+  filter: drop-shadow(0 0 5px var(--ar-glow));
+}
+
+.robot-ear {
+  transition: box-shadow .35s, filter .35s;
+  filter: drop-shadow(0 0 5px var(--ar-glow));
+}
+
+.robot-stage.state-intense .robot-head {
+  filter: drop-shadow(0 0 18px var(--ar-glow));
+}
+
+.robot-stage.state-pulse::after {
+  animation-duration: 2s;
+}
+
+.robot-stage.state-soft .robot-head {
+  filter: brightness(.9) drop-shadow(0 0 8px var(--ar-glow));
+}
+
+.robot-stage.state-alert .robot-head {
+  filter: brightness(1.25) drop-shadow(0 0 20px var(--ar-glow));
+}
+
+.robot-stage.state-alert .robot-eyes i {
+  box-shadow: 0 0 18px var(--ar-glow);
+}
+
+.robot-caption span {
+  transition: color .3s, text-shadow .3s;
+  color: var(--ar-glow);
+  text-shadow: 0 0 8px var(--ar-glow);
+}
+
+@keyframes arshaStatePulse {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+.robot-stage.state-pulse .robot-eyes i {
+  animation: arshaStatePulse .8s ease-in-out infinite alternate;
+}
+
+
+/* ARSHA_MODERN_THEME_V1 */
+:root {
+  --neon: #55e7ff;
+  --violet: #a78bfa;
+  --panel: rgba(10, 20, 42, .78);
+  --line: rgba(104, 210, 255, .2);
+}
+html { min-height: 100%; background: #030712; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 22px 14px;
+  color: #eaf7ff;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(35, 105, 190, .25), transparent 38%),
+    radial-gradient(ellipse at 88% 30%, rgba(120, 55, 190, .2), transparent 35%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 180, 210, .12), transparent 42%),
+    #030712;
+  font-family: system-ui, sans-serif;
+}
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+  width: min(100%, 980px) !important;
+  max-width: 980px !important;
+  min-height: calc(100vh - 44px);
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 26px) !important;
+  border: 1px solid rgba(100, 210, 255, .17);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(10, 22, 44, .78), rgba(5, 10, 25, .88));
+  box-shadow: 0 25px 90px rgba(0, 0, 0, .48), 0 0 55px rgba(35, 160, 255, .08);
+  backdrop-filter: blur(18px);
+}
+header {
+  display: grid !important;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px 16px;
+  padding: 16px 20px;
+  text-align: right !important;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(110deg, rgba(12, 31, 57, .9), rgba(23, 16, 51, .76));
+  box-shadow: inset 0 1px rgba(255,255,255,.05), 0 10px 35px rgba(0,0,0,.2);
+}
+header .orb {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(85,231,255,.65);
+  border-radius: 22px;
+  color: var(--neon);
+  background: radial-gradient(circle, rgba(42,180,255,.25), rgba(10,20,45,.8));
+  box-shadow: 0 0 25px rgba(50,210,255,.25), inset 0 0 18px rgba(50,210,255,.12);
+}
+header h1 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  color: #eafaff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(85,231,255,.5);
+}
+header .status {
+  grid-column: 2;
+  grid-row: 2;
+  color: #8ebbd0;
+  font-size: 12px;
+}
+#chat {
+  min-height: 220px;
+  max-height: 42vh;
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid rgba(100,190,255,.18);
+  border-radius: 22px;
+  background: rgba(3, 10, 25, .72);
+  box-shadow: inset 0 0 30px rgba(20,100,180,.07);
+  scrollbar-color: #286b91 transparent;
+}
+.quick-actions, .controls, .image-tools, .camera-tools {
+  padding: 12px;
+  border: 1px solid rgba(100,190,255,.15);
+  border-radius: 18px;
+  background: rgba(10, 22, 43, .66);
+}
+button {
+  border: 1px solid rgba(85,231,255,.35) !important;
+  border-radius: 13px !important;
+  color: #eafaff !important;
+  background: linear-gradient(135deg, rgba(18,115,155,.85), rgba(65,55,135,.85)) !important;
+  box-shadow: 0 4px 18px rgba(20,150,210,.12);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+button:hover {
+  transform: translateY(-2px);
+  border-color: var(--neon) !important;
+  box-shadow: 0 7px 24px rgba(55,205,255,.24);
+}
+button:active { transform: scale(.97); }
+input, textarea, select {
+  color: #effaff !important;
+  border: 1px solid rgba(100,190,255,.28) !important;
+  border-radius: 13px !important;
+  background: rgba(3, 10, 25, .82) !important;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--neon) !important;
+  box-shadow: 0 0 0 3px rgba(85,231,255,.1), 0 0 18px rgba(85,231,255,.12);
+}
+.robot-stage {
+  border-radius: 24px;
+  background: radial-gradient(ellipse, rgba(22,95,145,.13), transparent 68%);
+}
+.robot-head {
+  border-color: rgba(95,225,255,.7);
+  box-shadow: 0 0 35px rgba(35,190,255,.2), inset 0 0 25px rgba(70,170,255,.12);
+}
+#imagePreview, #cameraPreview {
+  max-width: 100%;
+  border: 1px solid rgba(85,231,255,.35);
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(30,170,220,.12);
+}
+footer {
+  color: #7899b2;
+  text-align: center;
+  font-size: 11px;
+}
+@media (max-width: 520px) {
+  body { padding: 7px; }
+  .app {
+    min-height: calc(100vh - 14px);
+    padding: 10px !important;
+    gap: 12px !important;
+    border-radius: 20px;
+  }
+  header { grid-template-columns: 58px minmax(0,1fr); padding: 12px; gap: 4px 12px; }
+  header .orb { width: 54px; height: 54px; border-radius: 17px; }
+  header h1 { font-size: 21px; }
+  #chat { min-height: 190px; max-height: 38vh; padding: 14px; }
+  .quick-actions, .controls, .image-tools, .camera-tools { padding: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* ARSHA_3D_DEPTH_V1 */
+
+/* سه‌بعدی‌سازی دکمه‌ها */
+button {
+  position: relative;
+  transform: translateY(0);
+  border: 1px solid rgba(120,235,255,.75) !important;
+  border-bottom: 4px solid rgba(15,65,115,.95) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(155deg,#48dfff 0%,#167ebc 42%,#343477 100%) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.5),
+    inset 0 -3px 7px rgba(0,0,35,.35),
+    0 5px 0 #102b50,
+    0 9px 18px rgba(0,190,255,.2) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+button:hover {
+  transform: translateY(-3px) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.6),
+    0 5px 0 #102b50,
+    0 13px 25px rgba(0,210,255,.35) !important;
+}
+button:active {
+  transform: translateY(3px) scale(.98) !important;
+  border-bottom-width: 1px !important;
+  box-shadow: 0 2px 0 #102b50, 0 4px 10px rgba(0,190,255,.2) !important;
+}
+
+/* عمق و نورپردازی چهره ربات */
+.robot-stage {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+.robot-head {
+  position: relative;
+  transform-style: preserve-3d;
+  border: 2px solid rgba(115,235,255,.85);
+  border-radius: 42% 42% 35% 35%;
+  background:
+    radial-gradient(ellipse at 30% 18%,rgba(255,255,255,.38),transparent 25%),
+    linear-gradient(125deg,#a8d9ed 0%,#376b91 17%,#102b4c 43%,#287eaa 68%,#07172d 100%);
+  box-shadow:
+    inset 9px 8px 18px rgba(255,255,255,.23),
+    inset -12px -15px 25px rgba(0,0,0,.7),
+    0 0 18px rgba(50,210,255,.55),
+    0 18px 35px rgba(0,0,0,.5),
+    0 0 65px rgba(40,150,255,.2);
+}
+.robot-forehead {
+  background: linear-gradient(145deg,rgba(210,250,255,.65),rgba(30,100,150,.25) 55%,rgba(0,10,30,.6));
+  box-shadow: inset 0 2px 5px rgba(255,255,255,.35), 0 4px 12px rgba(0,0,0,.3);
+}
+.robot-eyes i {
+  box-shadow:
+    inset 0 3px 5px rgba(255,255,255,.6),
+    0 0 9px rgba(70,220,255,.9),
+    0 0 22px rgba(35,180,255,.6);
+}
+.robot-jaw {
+  box-shadow: inset 0 5px 12px rgba(255,255,255,.15), inset 0 -8px 14px rgba(0,0,0,.5);
+}
+.robot-ear {
+  box-shadow: inset 0 2px 7px rgba(255,255,255,.35), 0 0 18px rgba(50,210,255,.35);
+}
+.robot-nose {
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.55));
+}
+.robot-mouth {
+  box-shadow: inset 0 3px 7px rgba(0,0,0,.7), 0 0 8px rgba(60,210,255,.25);
+}
+
+
+/* ARSHA_PERFORMANCE_V1 */
+.app {
+  backdrop-filter: none !important;
+  box-shadow: 0 10px 35px rgba(0,0,0,.3) !important;
+}
+header, #chat, .quick-actions, .controls, .image-tools, .camera-tools {
+  backdrop-filter: none !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.2) !important;
+}
+.robot-head {
+  box-shadow:
+    inset 5px 5px 12px rgba(255,255,255,.16),
+    inset -7px -8px 14px rgba(0,0,0,.55),
+    0 0 18px rgba(35,190,255,.25) !important;
+}
+button {
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.35),
+    0 3px 0 #102b50,
+    0 5px 10px rgba(0,120,180,.12) !important;
+  transition: transform .12s ease !important;
+}
+button:hover {
+  box-shadow: 0 3px 0 #102b50, 0 6px 12px rgba(0,180,255,.18) !important;
+}
+@media (max-width: 600px) {
+  * {
+    scroll-behavior: auto !important;
+  }
+  .app {
+    box-shadow: none !important;
+  }
+}
+
+
+/* ARSHA_CHAT_BUBBLES_V1 */
+#chat {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  white-space: normal;
+  scroll-behavior: smooth;
+}
+.chat-message {
+  width: fit-content;
+  max-width: 88%;
+  padding: 11px 15px;
+  border: 1px solid rgba(100,210,255,.2);
+  border-radius: 17px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  animation: chatMessageIn .2s ease-out;
+}
+.chat-message.user {
+  align-self: flex-start;
+  background: linear-gradient(135deg,rgba(18,91,135,.8),rgba(22,48,85,.9));
+  border-bottom-right-radius: 5px;
+}
+.chat-message.assistant {
+  align-self: flex-end;
+  background: linear-gradient(135deg,rgba(32,37,83,.9),rgba(13,40,65,.95));
+  border-color: rgba(155,135,255,.28);
+  border-bottom-left-radius: 5px;
+}
+.chat-message.system {
+  align-self: center;
+  max-width: 95%;
+  background: rgba(80,45,35,.35);
+  border-color: rgba(255,160,100,.3);
+}
+.chat-message-label {
+  margin-bottom: 3px;
+  color: #70e4ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.chat-message.assistant .chat-message-label {
+  color: #c1aaff;
+}
+.chat-message-body {
+  color: #edf8ff;
+  white-space: pre-wrap;
+}
+.processing-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.processing-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #63e7ff;
+  animation: arshaDot 1s infinite ease-in-out;
+}
+.processing-dots i:nth-child(2) { animation-delay: .15s; }
+.processing-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes arshaDot {
+  0%, 60%, 100% { opacity: .3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+@keyframes chatMessageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-message, .processing-dots i {
+    animation: none !important;
+  }
+}
+
+
+/* ARSHA_MOBILE_CHAT_LAYOUT_V1 */
+@media (max-width: 520px) {
+  .app {
+    min-height: calc(100vh - 14px);
+    min-height: calc(100dvh - 14px);
+    display: flex;
+    flex-direction: column;
+  }
+  header { order: 0; }
+  #chat {
+    order: 1;
+    flex: 1 1 auto;
+    min-height: 48vh;
+    max-height: 58vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: auto;
+  }
+  .controls {
+    order: 2;
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    background: rgba(7, 17, 31, .97);
+    padding-bottom: calc(9px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 22px rgba(0, 0, 0, .22);
+  }
+  .quick-actions { order: 3; }
+  .robot-stage { order: 4; }
+  .image-tools { order: 5; }
+  .camera-tools { order: 6; }
+  #imagePreview { order: 7; }
+  footer { order: 8; }
+}
+
+
+/* ARSHA_MODERN_INTERFACE_V1 */
+
+:root {
+  --ar-cyan: #54eaff;
+  --ar-blue: #168dff;
+  --ar-bg: #030711;
+  --ar-panel: rgba(9, 23, 40, .82);
+  --ar-border: rgba(75, 218, 255, .2);
+  --ar-text: #e7f8ff;
+  --ar-muted: #82a9bd;
+}
+
+html {
+  background: var(--ar-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0;
+  color: var(--ar-text);
+  background:
+    radial-gradient(ellipse at 50% 0%, #10436b55, transparent 48%),
+    radial-gradient(ellipse at 0% 80%, #063d6040, transparent 42%),
+    linear-gradient(145deg, #050c19, #02050d 75%) !important;
+}
+
+.app {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+  max-width: 1050px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+  padding: clamp(12px, 3vw, 30px);
+  gap: 17px;
+  overflow: visible;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+header {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24px;
+  padding: 22px clamp(16px, 4vw, 34px);
+  text-align: right;
+  border: 1px solid var(--ar-border);
+  border-radius: 26px;
+  background: linear-gradient(125deg, #102b43e8, #071321ed 70%);
+  box-shadow:
+    0 15px 45px #0007,
+    0 0 28px #00cfff12,
+    inset 0 1px #ffffff12;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.orb {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 78px;
+  margin: 0;
+  border: 1px solid #6ceeff;
+  background: radial-gradient(circle, #1bc8ff44, #071b2d 70%);
+  box-shadow: 0 0 28px #00cfff66, inset 0 0 22px #00dfff33;
+}
+
+h1 {
+  margin: 0 0 9px;
+  color: #d8faff;
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px #00cfff66;
+}
+
+.status {
+  color: #8ebdd2;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+#chat {
+  flex: 1 0 260px;
+  width: 100%;
+  min-height: 300px;
+  max-height: 52vh;
+  padding: clamp(15px, 3vw, 26px);
+  border: 1px solid var(--ar-border) !important;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #12395744, transparent 65%),
+    linear-gradient(145deg, #091827f2, #050d19f5) !important;
+  box-shadow:
+    0 14px 40px #0005,
+    inset 0 1px #ffffff08,
+    0 0 24px #00cfff0b !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  line-height: 1.95;
+  scrollbar-width: thin;
+  scrollbar-color: #1c6682 transparent;
+}
+
+.chat-message {
+  width: fit-content;
+  max-width: 88%;
+  margin: 12px 0;
+  padding: 12px 16px;
+  border: 1px solid #ffffff12;
+  border-radius: 17px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  animation: arMessageIn .25s ease-out both;
+}
+
+.chat-message.user {
+  margin-right: auto;
+  margin-left: 0;
+  color: #e3f8ff;
+  background: linear-gradient(135deg, #104b70, #102b49);
+  border-color: #36bfff44;
+  border-bottom-right-radius: 5px;
+}
+
+.chat-message.assistant {
+  margin-left: auto;
+  margin-right: 0;
+  color: #e7faff;
+  background: linear-gradient(135deg, #102b3b, #0a1b2b);
+  border-color: #39dfff30;
+  border-bottom-left-radius: 5px;
+}
+
+.chat-message-label {
+  margin-bottom: 4px;
+  color: #65dfff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.chat-message-body {
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.chat-message.processing {
+  border-color: #4beaff66;
+  box-shadow: 0 0 18px #00cfff15;
+}
+
+.chat-message.proactive-message {
+  border-color: #9c8aff55;
+  background: linear-gradient(135deg, #182344, #101a31);
+}
+
+.quick-actions {
+  gap: 10px;
+  margin: 0;
+}
+
+.quick-actions .quick {
+  min-height: 43px;
+  padding: 11px 14px;
+  color: #aeeeff;
+  background: linear-gradient(145deg, #102d45, #081727);
+  border: 1px solid #36cfff44;
+  border-radius: 14px;
+  box-shadow: inset 0 1px #ffffff0a;
+  transition: .2s ease;
+}
+
+.quick-actions .quick:hover {
+  border-color: #58eaff;
+  background: #103c58;
+  box-shadow: 0 0 18px #00cfff22;
+}
+
+.controls,
+.image-tools,
+.camera-tools {
+  padding: 14px;
+  border: 1px solid var(--ar-border);
+  border-radius: 20px;
+  background: var(--ar-panel);
+  box-shadow: 0 10px 28px #0004, inset 0 1px #ffffff08;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.controls {
+  gap: 10px;
+}
+
+input {
+  min-height: 52px;
+  padding: 13px 16px;
+  color: white;
+  background: #050f1d;
+  border: 1px solid #347c9b66;
+  border-radius: 14px;
+  font-family: inherit;
+  transition: .2s ease;
+}
+
+input:focus {
+  border-color: var(--ar-cyan);
+  box-shadow: 0 0 0 3px #35dfff18, 0 0 18px #00cfff20;
+}
+
+input::placeholder {
+  color: #7595a9;
+}
+
+button {
+  min-height: 48px;
+  padding: 11px 18px;
+  color: #e3faff;
+  background: linear-gradient(135deg, #126184, #0b3554);
+  border: 1px solid #4adfff77;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px #00aaff18;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+button:hover {
+  border-color: #8af4ff;
+  box-shadow: 0 0 20px #00cfff38;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#mic {
+  background: linear-gradient(135deg, #087f9f, #07415c);
+}
+
+.robot-stage {
+  margin: 28px auto;
+  padding: 22px 12px;
+  border: 1px solid #35dfff20;
+  border-radius: 28px;
+  background: radial-gradient(ellipse, #0c385522, transparent 72%);
+}
+
+.robot-caption {
+  color: #8defff;
+  font-size: 12px;
+  text-shadow: 0 0 12px #00cfff55;
+}
+
+.image-tools,
+.camera-tools {
+  margin-top: 0;
+}
+
+#imagePreview,
+#cameraPreview {
+  border-color: #4adfff88;
+  box-shadow: 0 0 22px #00cfff22;
+  border-radius: 17px;
+}
+
+.vision-stage {
+  overflow: hidden;
+  border-radius: 17px;
+}
+
+.vision-status {
+  color: var(--ar-muted);
+}
+
+footer {
+  padding: 18px 10px;
+  color: #6f9eb4;
+  border-top: 1px solid #35dfff20;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@keyframes arMessageIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 800px) {
+  .app {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  #chat {
+    max-height: 55vh;
+  }
+
+  .robot-head {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  header {
+    gap: 15px;
+    padding: 16px 13px;
+    border-radius: 20px;
+  }
+
+  .orb {
+    width: 62px;
+    height: 62px;
+    font-size: 23px;
+  }
+
+  h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+  }
+
+  .status {
+    font-size: 11px;
+  }
+
+  #chat {
+    min-height: 270px;
+    max-height: 48vh;
+    padding: 13px;
+    border-radius: 19px;
+  }
+
+  .chat-message {
+    max-width: 94%;
+    padding: 10px 12px;
+  }
+
+  .chat-message-body {
+    font-size: 13px;
+  }
+
+  .controls,
+  .image-tools,
+  .camera-tools {
+    padding: 10px;
+    border-radius: 17px;
+  }
+
+  button {
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+
+  .robot-stage {
+    margin: 18px auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-message {
+    animation: none;
+  }
+
+  button,
+  input {
+    transition: none;
+  }
+}
+
+
+
+/* ARSHA_CHARCOAL_REFRESH_V1 */
+:root {
+  --ar-bg: #171a20;
+  --ar-panel: #20252d;
+  --ar-panel-soft: #252b34;
+  --ar-line: rgba(130, 190, 205, .18);
+  --ar-accent: #75d7e5;
+}
+html { background: #171a20 !important; }
+body {
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(65, 119, 137, .18), transparent 42%),
+    radial-gradient(ellipse at 90% 25%, rgba(92, 78, 130, .13), transparent 38%),
+    #171a20 !important;
+  color: #e7edf1;
+}
+.app {
+  background: linear-gradient(145deg, rgba(35, 40, 48, .98), rgba(25, 29, 36, .98)) !important;
+  border-color: rgba(145, 190, 205, .18) !important;
+}
+header, .quick-actions, .controls, .image-tools, .camera-tools {
+  background: linear-gradient(145deg, rgba(43, 50, 60, .92), rgba(31, 36, 44, .96)) !important;
+  border-color: var(--ar-line) !important;
+}
+#chat {
+  background: linear-gradient(160deg, rgba(26, 31, 38, .98), rgba(31, 36, 44, .98)) !important;
+  border-color: var(--ar-line) !important;
+}
+.chat-message.user {
+  background: linear-gradient(135deg, #344c5c, #293d4d);
+  border-color: rgba(117, 215, 229, .2);
+}
+.chat-message.assistant {
+  background: linear-gradient(135deg, #373849, #2b303d);
+  border-color: rgba(173, 157, 225, .22);
+}
+input, textarea, select {
+  background: #20262e !important;
+  border-color: rgba(140, 180, 195, .25) !important;
+}
+button {
+  background: linear-gradient(145deg, #426d7b, #394b67) !important;
+  border-color: rgba(125, 207, 220, .45) !important;
+}
+header .orb {
+  background: radial-gradient(circle, rgba(100, 200, 215, .22), #252c35 72%) !important;
+  border-color: rgba(117, 215, 229, .6) !important;
+}
+.status { color: #a8c6ce !important; }
+@media (max-width: 520px) {
+  body { padding: 7px; }
+  .robot-head { max-width: 100%; }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="orb">J</div>
+<h1>ARSHA AI</h1>
+<div class="status">دستیار هوشمند آرشا • سامانه آنلاین</div>
+</header>
+<div id="chat">ARSHA AI // سامانه فعال شد
+سلام آرشا. سامانه ARSHA AI آماده به کار است.
+منتظر فرمان شما هستم...</div>
+
+<div class="quick-actions" aria-label="فرمان‌های سریع">
+  <button type="button" class="quick" data-command="آخرین اطلاعات موجود درباره موضوعی که می‌پرسم را بررسی کن: ">⌕ جست‌وجو</button>
+  <button type="button" class="quick" data-command="این متن را به انگلیسی ترجمه کن: ">文 ترجمه</button>
+  <button type="button" class="quick" data-command="این موضوع را ساده و مرحله‌به‌مرحله توضیح بده: ">◇ توضیح</button>
+  <button type="button" class="quick" data-command="در نوشتن و اشکال‌زدایی کد کمکم کن: ">⌘ برنامه‌نویسی</button>
+</div>
+
+
+<!-- JARVIS_ROBOT_HEAD_V2 -->
+<div class="robot-stage">
+  <div class="robot-head">
+    <div class="robot-forehead">ARSHA AI</div>
+    <div class="robot-brow"></div>
+    <div class="robot-eyes"><i></i><i></i></div>
+    <div class="robot-nose"></div>
+    <div class="robot-jaw">
+      <div class="robot-mouth"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="robot-ear left"></div>
+    <div class="robot-ear right"></div>
+  </div>
+  <div class="robot-caption">HOLOGRAPHIC AI • <span>آمادهٔ پاسخ‌گویی</span></div>
+</div>
+
+<!-- JARVIS_IMAGE_SUPPORT_V1 -->
+<div class="image-tools">
+  <input id="imageFile" type="file" accept="image/*" hidden>
+  <button type="button" onclick="document.getElementById('imageFile').click()">📷 عکس</button>
+  <span id="imageName">عکسی انتخاب نشده</span>
+  <button type="button" id="clearImage" onclick="clearSelectedImage()" hidden>✕</button>
+</div>
+
+<div class="camera-tools">
+  <div id="visionStage" class="vision-stage">
+  <video id="cameraPreview" autoplay playsinline muted hidden></video>
+  <canvas id="faceOverlay"></canvas>
+</div>
+<div id="visionStatus" class="vision-status">سیستم بینایی خاموش است</div>
+  <div class="camera-buttons">
+    <button type="button" onclick="cameraFacing='user'; startCamera()">🤳 دوربین جلو</button>
+    <button type="button" onclick="cameraFacing='environment'; startCamera()">📷 دوربین عقب</button>
+    <button type="button" onclick="startCamera()">فعال‌سازی دوربین</button>
+    <button type="button" onclick="captureCamera()">ثبت عکس</button>
+    <button type="button" onclick="analyzeCamera()">ببین و تحلیل کن</button>
+    <button type="button" onclick="stopCamera()">بستن دوربین</button>
+  </div>
+</div>
+
+<img id="imagePreview" alt="پیش‌نمایش عکس انتخاب‌شده" hidden>
+
+<div class="controls">
+<input id="cmd" placeholder="فرمان خود را وارد کنید، آرشا..." autocomplete="off">
+<button onclick="startListening()" id="mic">🎤 صحبت</button>
+<button onclick="runCommand()">ارسال</button>
+</div>
+<footer>ARSHA AI • INTELLIGENCE SYSTEM</footer>
+</div>
+<script>
+window.mediaPipeVisionReady = import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs")
+  .then(({ FilesetResolver, FaceDetector }) => ({ FilesetResolver, FaceDetector }))
+  .catch(error => {
+    console.error("MediaPipe loading error:", error);
+    throw error;
+  });
+</script>
+<script>
+
+// JARVIS_IMAGE_SUPPORT_V1
+let selectedImageData = "";
+const imageFileInput = document.getElementById("imageFile");
+imageFileInput.addEventListener("change", function () {
+  const file = this.files && this.files[0];
+  if (!file) return;
+  if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) {
+    alert("فقط تصویرهای JPG، PNG، WEBP یا GIF پشتیبانی می‌شوند.");
+    this.value = "";
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    alert("لطفاً عکسی کوچک‌تر از ۵ مگابایت انتخاب کنید.");
+    this.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    selectedImageData = reader.result;
+    const preview = document.getElementById("imagePreview");
+    preview.src = selectedImageData;
+    preview.hidden = false;
+    document.getElementById("imageName").textContent = file.name;
+    document.getElementById("clearImage").hidden = false;
+  };
+  reader.readAsDataURL(file);
+});
+
+
+
+let faceDetector = null;
+let faceDetectionLoopId = null;
+let lastFaceDetectionTime = 0;
+
+async function initializeFaceDetector() {
+  if (faceDetector) return;
+
+  const status = document.getElementById("visionStatus");
+  if (status) status.textContent = "در حال آماده‌سازی بینایی...";
+
+  const { FilesetResolver, FaceDetector } = await window.mediaPipeVisionReady;
+
+  const vision = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm"
+  );
+
+  faceDetector = await FaceDetector.createFromOptions(vision, {
+    baseOptions: {
+      modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
+      delegate: "CPU"
+    },
+    runningMode: "VIDEO",
+    minDetectionConfidence: 0.5
+  });
+}
+
+async function startFaceDetection() {
+  try {
+    await initializeFaceDetector();
+    if (cameraStream) detectFacesLoop();
+  } catch (error) {
+    console.error("Face detection error:", error);
+    const status = document.getElementById("visionStatus");
+    if (status) status.textContent = "خطا در بارگذاری تشخیص چهره";
+  }
+}
+
+
+function detectFacesLoop() {
+  if (!cameraStream) return;
+
+  const video = document.getElementById("cameraPreview");
+  const canvas = document.getElementById("faceOverlay");
+  const status = document.getElementById("visionStatus");
+
+  if (!video || !canvas || !faceDetector || video.readyState < 2) {
+    faceDetectionLoopId = requestAnimationFrame(detectFacesLoop);
+    return;
+  }
+
+  const now = performance.now();
+
+  if (now - lastFaceDetectionTime >= 150) {
+    lastFaceDetectionTime = now;
+
+    if (canvas.width !== video.videoWidth ||
+        canvas.height !== video.videoHeight) {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+    }
+
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const result = faceDetector.detectForVideo(video, now);
+    const faces = result.detections || [];
+
+    ctx.strokeStyle = "#00ff88";
+    ctx.lineWidth = Math.max(3, canvas.width / 250);
+
+    for (let i = 0; i < faces.length; i++) {
+      const box = faces[i].boundingBox;
+      if (!box) continue;
+
+      ctx.strokeRect(box.originX, box.originY, box.width, box.height);
+
+      const label = "چهره " + (i + 1);
+
+      ctx.fillStyle = "#00ff88";
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText(label, box.originX, Math.max(20, box.originY - 8));
+    }
+
+    if (status) {
+      status.textContent = faces.length
+        ? "تعداد چهره‌های دیده‌شده: " + faces.length
+        : "دوربین فعال است؛ چهره‌ای پیدا نشد.";
+    }
+  }
+
+  faceDetectionLoopId = requestAnimationFrame(detectFacesLoop);
+}
+
+function stopFaceDetection() {
+  if (faceDetectionLoopId !== null) {
+    cancelAnimationFrame(faceDetectionLoopId);
+    faceDetectionLoopId = null;
+  }
+
+  const canvas = document.getElementById("faceOverlay");
+  const status = document.getElementById("visionStatus");
+
+  if (canvas) {
+    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  if (status) status.textContent = "سیستم بینایی خاموش است";
+}
+
+
+let cameraStream = null;
+
+
+let cameraFacing = "environment";
+
+async function startCamera() {
+
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert("دسترسی دوربین پشتیبانی نمی‌شود.");
+      return;
+    }
+
+    stopCamera();
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: cameraFacing } },
+      audio: false
+    });
+
+    const video = document.getElementById("cameraPreview");
+    video.srcObject = cameraStream;
+    video.hidden = false;
+    await video.play();
+    startFaceDetection();
+  } catch (error) {
+    alert("دوربین فعال نشد. اجازه دسترسی را بررسی کن.");
+    console.error(error);
+  }
+}
+
+async function switchCamera() {
+  cameraFacing = cameraFacing === "environment" ? "user" : "environment";
+  await startCamera();
+}
+
+
+async function analyzeCamera() {
+
+  const video = document.getElementById("cameraPreview");
+
+  if (!cameraStream || video.readyState < 2 || !video.videoWidth) {
+    alert("ابتدا دوربین را فعال کن.");
+    return;
+  }
+
+  const maxWidth = 1280;
+  const scale = Math.min(1, maxWidth / video.videoWidth);
+  const canvas = document.createElement("canvas");
+
+  canvas.width = Math.round(video.videoWidth * scale);
+  canvas.height = Math.round(video.videoHeight * scale);
+
+  canvas.getContext("2d").drawImage(
+    video, 0, 0, canvas.width, canvas.height
+  );
+
+  selectedImageData = canvas.toDataURL("image/jpeg", 0.78);
+
+  const preview = document.getElementById("imagePreview");
+  preview.src = selectedImageData;
+  preview.hidden = false;
+
+  document.getElementById("imageName").textContent = "تصویر ثبت‌شده از دوربین";
+  document.getElementById("clearImage").hidden = false;
+
+  const input = document.getElementById("cmd");
+  input.value = "تمام چیزهای قابل مشاهده در این تصویر را با دقت توصیف کن؛ اشیا، محیط و افراد را بدون حدس‌زدن هویت آن‌ها بررسی کن.";
+
+  await runCommand();
+}
+
+async function captureCamera() {
+
+  const video = document.getElementById("cameraPreview");
+  if (!cameraStream || video.readyState < 2) {
+    alert("ابتدا دوربین را فعال کن.");
+    return;
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(video, 0, 0);
+  selectedImageData = canvas.toDataURL("image/jpeg", 0.85);
+
+  const preview = document.getElementById("imagePreview");
+  preview.src = selectedImageData;
+  preview.hidden = false;
+  document.getElementById("imageName").textContent = "عکس ثبت‌شده از دوربین";
+  document.getElementById("clearImage").hidden = false;
+
+  stopCamera();
+}
+
+function stopCamera() {
+    stopFaceDetection();
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+  const video = document.getElementById("cameraPreview");
+  if (video) {
+    video.srcObject = null;
+    video.hidden = true;
+  }
+}
+
+function clearSelectedImage() {
+  selectedImageData = "";
+  imageFileInput.value = "";
+  document.getElementById("imagePreview").hidden = true;
+  document.getElementById("imagePreview").removeAttribute("src");
+  document.getElementById("imageName").textContent = "عکسی انتخاب نشده";
+  document.getElementById("clearImage").hidden = true;
+}
+
+
+async function fetchWithCloudAuth(url, options = {}) {
+  let response = await fetch(url, options);
+
+  if (response.status !== 401) return response;
+
+  let password = sessionStorage.getItem("arshaCloudPassword");
+  if (!password) {
+    password = prompt("رمز ورود ARSHA AI را وارد کن:");
+  }
+
+  if (!password) throw new Error("ورود لغو شد");
+
+  const send = () => fetch(url, {
+    ...options,
+    headers: {
+      ...(options.headers || {}),
+      "X-ARSHAI-PASSWORD": password
+    }
+  });
+
+  response = await send();
+
+  if (response.status === 401) {
+    sessionStorage.removeItem("arshaCloudPassword");
+    throw new Error("رمز ورود اشتباه است.");
+  }
+
+  sessionStorage.setItem("arshaCloudPassword", password);
+  return response;
+}
+
+
+// ARSHA_CHAT_BUBBLES_V1
+let arshaProcessing = false;
+
+function addChatMessage(role, text, extraClass = "") {
+  const chat = document.getElementById("chat");
+  const item = document.createElement("div");
+  item.className = "chat-message " + role + " " + extraClass;
+
+  const label = document.createElement("div");
+  label.className = "chat-message-label";
+  label.textContent =
+    role === "user" ? "شما" :
+    role === "assistant" ? "ARSHA AI" : "وضعیت سیستم";
+
+  const body = document.createElement("div");
+  body.className = "chat-message-body";
+  body.textContent = text;
+
+  item.append(label, body);
+  chat.appendChild(item);
+  // نگه‌داشتن تعداد پیام‌های نمایشی در حد معقول برای موبایل
+  while (chat.querySelectorAll(".chat-message").length > 100) {
+    const oldest = chat.querySelector(".chat-message");
+    if (!oldest || oldest === item) break;
+    oldest.remove();
+  }
+  chat.scrollTop = chat.scrollHeight;
+  return item;
+}
+
+function addProcessingIndicator() {
+  const item = addChatMessage("assistant", "در حال فکر کردن");
+  item.classList.add("processing");
+
+  const body = item.querySelector(".chat-message-body");
+  body.textContent = "";
+
+  const dots = document.createElement("span");
+  dots.className = "processing-dots";
+  dots.setAttribute("aria-label", "در حال پردازش");
+
+  for (let i = 0; i < 3; i++) {
+    const dot = document.createElement("i");
+    dots.appendChild(dot);
+  }
+
+  body.appendChild(document.createTextNode("در حال پردازش"));
+  body.appendChild(dots);
+  return item;
+}
+
+async function runCommand() {
+  if (arshaProcessing) return;
+
+  const input = document.getElementById("cmd");
+  const command = input.value.trim();
+
+  if (!command && !selectedImageData) return;
+
+  arshaProcessing = true;
+  const imageToSend = selectedImageData || null;
+
+  addChatMessage(
+    "user",
+    command || "تصویر ارسال شد"
+  );
+
+  input.value = "";
+
+  const indicator = addProcessingIndicator();
+
+  try {
+    const response = await fetchWithCloudAuth("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: command,
+        image: imageToSend
+      })
+    });
+
+    let data = {};
+    try {
+      data = await response.json();
+    } catch (_) {}
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || data.message || data.reply ||
+        "خطای سرور (" + response.status + ")"
+      );
+    }
+
+    if (imageToSend) clearSelectedImage();
+
+    const answer = data.reply ||
+      "پاسخی دریافت نشد؛ لطفاً دوباره تلاش کن.";
+
+    indicator.remove();
+    addChatMessage("assistant", answer);
+
+    if (window.voiceReplyRequested) {
+      speakText(answer);
+      window.voiceReplyRequested = false;
+    }
+
+  } catch (error) {
+    indicator.remove();
+
+    const message = error && error.message
+      ? error.message
+      : "خطای ناشناخته در ارتباط با سرور";
+
+    addChatMessage(
+      "system",
+      "ارسال پیام ناموفق بود: " + message,
+      "chat-error"
+    );
+
+    console.error("ARSHA AI chat error:", error);
+
+  } finally {
+    arshaProcessing = false;
+    window.voiceReplyRequested = false;
+    input.focus();
+  }
+}
+
+document.getElementById('cmd').addEventListener('keydown',function(e){
+if(e.key==='Enter')runCommand();
+});
+
+async function typeText(element, text, speed = 18) {
+  element.classList.add('typing');
+  element.textContent = '';
+  for (const char of text) {
+    element.textContent += char;
+    await new Promise(resolve => setTimeout(resolve, speed));
+  }
+  element.classList.remove('typing');
+}
+
+
+let recognition = null;
+
+function startListening() {
+  const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechAPI) {
+    alert("تشخیص صدا پشتیبانی نمی‌شود. صفحه را در Chrome باز کن.");
+    return;
+  }
+
+  if (recognition) {
+    recognition.stop();
+    recognition = null;
+  }
+
+  recognition = new SpeechAPI();
+  recognition.lang = "fa-IR";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  const mic = document.getElementById("mic");
+  mic.textContent = "🎙️ گوش می‌دهم...";
+
+  recognition.onresult = function(event) {
+    document.getElementById("cmd").value =
+      event.results[0][0].transcript;
+    window.voiceReplyRequested = true;
+    runCommand();
+  };
+
+  recognition.onerror = function() {
+    alert("دریافت صدا ناموفق بود. اجازه میکروفون و اینترنت را بررسی کن.");
+  };
+
+  recognition.onend = function() {
+    mic.textContent = "🎤 صحبت";
+    recognition = null;
+  };
+
+  recognition.start();
+}
+
+async function speakText(text) {
+  let audioUrl = null;
+
+  try {
+    const response = await fetchWithCloudAuth("/speak", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text })
+    });
+
+    if (!response.ok) {
+      throw new Error("ساخت صدا ناموفق بود");
+    }
+
+    const audioBlob = await response.blob();
+    audioUrl = URL.createObjectURL(audioBlob);
+    const audio = new Audio(audioUrl);
+    const robot = document.querySelector(".robot-stage");
+    if (robot) {
+      audio.onplay = () => robot.classList.add("speaking");
+      const stopRobot = () => robot.classList.remove("speaking");
+      audio.addEventListener("ended", stopRobot);
+      audio.addEventListener("error", stopRobot);
+    }
+
+
+    audio.onended = () => URL.revokeObjectURL(audioUrl);
+    audio.onerror = () => URL.revokeObjectURL(audioUrl);
+
+    await audio.play();
+  } catch (error) {
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    console.error("خطا در پخش صدای ARSHA AI:", error);
+  }
+}
+
+
+document.querySelectorAll(".quick-actions .quick").forEach(function(button) {
+  button.addEventListener("click", function() {
+    const input = document.getElementById("cmd");
+    input.value = button.dataset.command || "";
+    input.focus();
+  });
+});
+
+
+
+// ARSHA_ROBOT_EXPRESSIONS_V1
+// ARSHA_100_FACE_STATES_V1
+(() => {
+  const robot = document.querySelector(".robot-stage");
+  if (!robot) return;
+
+  const caption = robot.querySelector(".robot-caption span");
+
+  const emotions = [
+    {name:"شاد", cls:"happy", eye:13, scale:1, mw:88, mh:22, brow:-3, glow:"#00eaff", bright:1.15, tilt:"0deg"},
+    {name:"متفکر", cls:"thinking", eye:10, scale:.8, mw:35, mh:12, brow:-12, glow:"#9b8cff", bright:1, tilt:"-3deg"},
+    {name:"متعجب", cls:"surprised", eye:23, scale:1.2, mw:35, mh:28, brow:8, glow:"#ffe45c", bright:1.2, tilt:"2deg"},
+    {name:"کنجکاو", cls:"", eye:17, scale:1.1, mw:55, mh:13, brow:-8, glow:"#00ffc8", bright:1.1, tilt:"-4deg"},
+    {name:"متمرکز", cls:"", eye:9, scale:.8, mw:65, mh:10, brow:-5, glow:"#48aaff", bright:1.05, tilt:"0deg"},
+    {name:"آرام", cls:"", eye:7, scale:.65, mw:75, mh:10, brow:0, glow:"#7fffd4", bright:.95, tilt:"0deg"},
+    {name:"ناراحت", cls:"", eye:10, scale:.8, mw:65, mh:9, brow:12, glow:"#659cff", bright:.85, tilt:"-2deg"},
+    {name:"هیجان‌زده", cls:"happy", eye:19, scale:1.25, mw:95, mh:25, brow:-9, glow:"#ffb347", bright:1.3, tilt:"3deg"},
+    {name:"هشدار", cls:"", eye:15, scale:1.1, mw:45, mh:17, brow:10, glow:"#ff4545", bright:1.35, tilt:"0deg"},
+    {name:"بازیگوش", cls:"happy", eye:12, scale:.9, mw:80, mh:19, brow:-15, glow:"#ff65d8", bright:1.2, tilt:"5deg"}
+  ];
+
+  const states = [];
+  for (let e = 0; e < emotions.length; e++) {
+    for (let v = 0; v < 10; v++) {
+      const b = emotions[e];
+      const d = v - 4.5;
+      states.push({
+        ...b,
+        eye: Math.max(5, b.eye + d * .7),
+        scale: Math.max(.5, b.scale + d * .035),
+        mw: Math.max(25, b.mw + d * 2),
+        mh: Math.max(7, b.mh + d * .8),
+        brow: b.brow + d * 1.5,
+        tilt: (parseFloat(b.tilt) + d * .45) + "deg",
+        variant: v + 1
+      });
+    }
+  }
+
+  const classes = ["happy", "thinking", "surprised",
+                   "state-intense", "state-pulse",
+                   "state-soft", "state-alert"];
+
+  let index = 0;
+
+  function showState(n) {
+    const s = states[n];
+    if (!s) return;
+
+    robot.classList.remove(...classes);
+    if (s.cls) robot.classList.add(s.cls);
+
+    if (n % 4 === 0) robot.classList.add("state-intense");
+    if (n % 7 === 0) robot.classList.add("state-pulse");
+    if (s.bright < .9) robot.classList.add("state-soft");
+    if (s.glow === "#ff4545") robot.classList.add("state-alert");
+
+    const style = robot.style;
+    style.setProperty("--ar-eye-height", s.eye + "px");
+    style.setProperty("--ar-eye-scale", s.scale);
+    style.setProperty("--ar-mouth-width", s.mw + "px");
+    style.setProperty("--ar-mouth-height", s.mh + "px");
+    style.setProperty("--ar-mouth-radius",
+      s.mw < 45 ? "50%" : "5px 5px 18px 18px");
+    style.setProperty("--ar-brow-angle", s.brow + "deg");
+    style.setProperty("--ar-glow", s.glow);
+    style.setProperty("--ar-brightness", s.bright);
+    style.setProperty("--ar-saturation", 1 + (n % 5) * .08);
+    style.setProperty("--ar-head-tilt", s.tilt);
+    style.setProperty("--ar-head-scale", 1 + (n % 5) * .008);
+
+    if (caption) caption.textContent =
+      s.name + " • حالت " + (n + 1) + " از ۱۰۰";
+  }
+
+  showState(0);
+
+  setInterval(() => {
+    if (robot.classList.contains("speaking")) return;
+    index = (index + 1) % states.length;
+    showState(index);
+  }, 4200);
+})();
+
+
+// ARSHA_PROACTIVE_500_V1
+(() => {
+  if (window.arshaProactiveStarted) return;
+  window.arshaProactiveStarted = true;
+
+  const openers = [
+    "یه اعتراف بکنم؟", "امروز یه سؤال عجیب دارم:", "بیا یه لحظه جدی باشیم؛",
+    "یه چیزی بگم بخندی؟", "فکر کنم وقت یه شوخی رسیده!", "یه سؤال کاملاً بی‌ربط:",
+    "اگه الان مسابقه خنده بود،", "یه معمای خنده‌دار تو ذهنمه؛",
+    "امروز مغزم یه سوتی داده!", "یه بحث حیاتی و بسیار مهم:",
+    "کجا رفتی پس؟", "چه خبر از دنیای تو؟", "خب، امروز چه کارا کردی؟",
+    "یه چیزی تعریف کن ببینم!", "هنوز اینجایی یا رفتی مأموریت؟",
+    "امروز چه چیزی توجهت رو جلب کرد؟", "بیا یه گپ کوتاه بزنیم.",
+    "یه موضوع تازه رو کنیم؟", "امروز چه چیزی خندوندت؟", "خب رفیق، چه خبر؟",
+    "یه سؤال فکری:", "بیا کمی عمیق‌تر فکر کنیم؛", "یه فرض عجیب دارم:",
+    "نظرت درباره این چیه؟", "یه آزمایش ذهنی انجام بدیم؟",
+    "اگه بخوای منطقی نگاه کنی،", "یه سؤال علمی به ذهنم رسید:",
+    "بیا یه چیز رو زیر سؤال ببریم؛", "فکر می‌کنی واقعاً ممکنه که",
+    "یه چالش ذهنی کوچیک:",
+    "یه ایده برای ساختن:", "اگه بخوایم یه پروژه باحال بسازیم،",
+    "تصور کن یه اختراع جدید داریم؛", "یه قابلیت تازه به ذهنم رسید:",
+    "بیا خلاقیت رو امتحان کنیم؛", "اگه فقط گوشی و اینترنت داشته باشی،",
+    "یه چالش برنامه‌نویسی:", "فرض کن بودجه‌مون صفره؛",
+    "برای بهتر کردن ARSHA AI،", "یه ایده متفاوت:",
+    "معمای شماره یک:", "ببین می‌تونی اینو حل کنی؟", "یه چیستان کوتاه دارم:",
+    "حواست رو جمع کن؛", "این یکی کمی دقت می‌خواد:", "بدون جست‌وجو جواب بده؛",
+    "یه چالش منطقی:", "فکر نکن جوابش واضحه!", "آماده‌ای مغزت رو گرم کنی؟",
+    "آخرین چالش این دور:"
+  ];
+
+  const topics = [
+    [
+      "چرا وقتی دنبال چیزی می‌گردیم، درست جلوی چشممونه؟",
+      "اگه گربه‌ها رئیس دنیا بودن، اولین قانونشون چی بود؟",
+      "چرا آخر شب بهترین ایده‌ها به ذهن آدم می‌رسن؟",
+      "اگه یخچال حرف می‌زد، از ما چه شکایتی داشت؟",
+      "به نظرت پنگوئن‌ها زانوهاشون رو قایم می‌کنن؟",
+      "اگه بالش خاطره داشت، از شب‌های ما چی تعریف می‌کرد؟",
+      "چرا پنج دقیقه استراحت گاهی یک ساعت طول می‌کشه؟",
+      "اگه اینترنت قطع بشه، اولین واکنش تو چیه؟",
+      "به نظرت مورچه‌ها درباره آدم‌ها چی فکر می‌کنن؟",
+      "اگه زمان دکمه توقف داشت، کِی فشارش می‌دادی؟"
+    ],
+    [
+      "من آماده‌ام؛ موضوع رو تو انتخاب کن.",
+      "حتی یه اتفاق کوچیک هم ارزش تعریف کردن داره.",
+      "می‌تونیم از یه موضوع عجیب شروع کنیم.",
+      "یه سؤال دارم که جوابش شاید جالب باشه.",
+      "اگه حوصله داری، یه بازی کلامی کنیم.",
+      "امروز یه چیز تازه یاد گرفتی؟",
+      "یه فکر نصفه‌نیمه هم بگو، با هم کاملش کنیم.",
+      "می‌خوای یه بحث بامزه راه بندازیم؟",
+      "هر موضوعی داری، از همون شروع کنیم.",
+      "من اینجام؛ تو بگو از کجا شروع کنیم."
+    ],
+    [
+      "آیا می‌شه چیزی رو تصور کرد که هیچ‌وقت ندیدیم؟",
+      "اگه حافظه انسان بی‌نهایت بود، زندگی بهتر می‌شد؟",
+      "آیا سکوت هم می‌تونه نوعی پاسخ باشه؟",
+      "چرا زمان برای آدم‌های مختلف متفاوت می‌گذره؟",
+      "از کجا می‌فهمیم چیزی که می‌بینیم واقعیه؟",
+      "آیا هوش بدون کنجکاوی ممکنه؟",
+      "اگر همه جواب‌ها رو می‌دونستیم، هنوز سؤال می‌پرسیدیم؟",
+      "آیا اشتباه‌کردن بخشی از یادگیریه؟",
+      "چه چیزی یک ایده رو به اختراع تبدیل می‌کنه؟",
+      "آیا ممکنه دو نفر یک اتفاق رو کاملاً متفاوت تجربه کنن؟"
+    ],
+    [
+      "می‌تونیم یک دفترچه هوشمند با جست‌وجوی فارسی بسازیم.",
+      "چطور می‌شه یک ربات را با حالت‌های چهره طبیعی‌تر کرد؟",
+      "می‌شه یک بازی معمایی کوچک داخل مرورگر طراحی کرد.",
+      "چطور یک دستیار صوتی را بدون هزینه زیاد سریع‌تر کنیم؟",
+      "می‌شه یک ابزار ساخت که از عکس‌ها متن استخراج کنه.",
+      "چطور یک صفحه وب را به یک آزمایشگاه علمی تبدیل کنیم؟",
+      "می‌شه یک برنامه برای یادگیری لغات انگلیسی ساخت.",
+      "چطور می‌شه یک داستان تعاملی با انتخاب‌های مختلف نوشت؟",
+      "می‌تونیم یک ماشین‌حساب فرمول‌های فیزیک طراحی کنیم.",
+      "می‌شه یک دستیار برای مرتب‌کردن ایده‌ها ساخت."
+    ],
+    [
+      "چه چیزی هرچه بیشتر از آن برداری، بزرگ‌تر می‌شود؟",
+      "چه چیزی مال توست ولی دیگران بیشتر از تو از آن استفاده می‌کنند؟",
+      "چه چیزی بدون پا حرکت می‌کند و بدون دهان صدا دارد؟",
+      "اگر دو پدر و دو پسر سه سیب داشته باشند و هرکدام یکی بردارند، چطور ممکن است؟",
+      "کدام ماه سال ۲۸ روز دارد؟",
+      "چه چیزی همیشه بالا می‌رود ولی پایین نمی‌آید؟",
+      "چه چیزی کلید دارد ولی هیچ دری را باز نمی‌کند؟",
+      "اگر یک ساعت در پنج دقیقه پنج دقیقه جلو برود، در یک ساعت چند دقیقه جلو می‌رود؟",
+      "چه چیزی هرچه خشک‌تر باشد، بیشتر خیس می‌کند؟",
+      "چه چیزی پر از سوراخ است ولی آب را نگه می‌دارد؟"
+    ]
+  ];
+
+  const messages = [];
+  for (let g = 0; g < 5; g++) {
+    for (let i = 0; i < 10; i++) {
+      for (let j = 0; j < 10; j++) {
+        messages.push(openers[g * 10 + i] + " " + topics[g][j]);
+      }
+    }
+  }
+
+  if (messages.length !== 500 || new Set(messages).size !== 500) {
+    console.error("بررسی تعداد پیام‌ها ناموفق بود.");
+    return;
+  }
+
+  const key = "arshaProactive500State";
+  let timer = null;
+  const shuffle = a => {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const fresh = () => ({
+    bag: shuffle(Array.from({length: 500}, (_, i) => i)),
+    cursor: 0
+  });
+
+  let state;
+  try { state = JSON.parse(localStorage.getItem(key)); } catch (_) {}
+  if (!state || !Array.isArray(state.bag) || state.bag.length !== 500 ||
+      new Set(state.bag).size !== 500 ||
+      !Number.isInteger(state.cursor) || state.cursor < 0 || state.cursor > 500) {
+    state = fresh();
+  }
+
+  const save = () => {
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch (_) {}
+  };
+  const stop = () => {
+    if (timer !== null) clearTimeout(timer);
+    timer = null;
+  };
+  const schedule = () => {
+    stop();
+    if (document.visibilityState !== "visible") return;
+    timer = setTimeout(() => {
+      timer = null;
+      if (document.visibilityState !== "visible") return;
+      if (typeof arshaProcessing !== "undefined" && arshaProcessing) {
+        schedule();
+        return;
+      }
+      if (typeof addChatMessage !== "function") return;
+      if (state.cursor === 500) state = fresh();
+      addChatMessage("assistant", messages[state.bag[state.cursor++]], "proactive-message");
+      save();
+      schedule();
+    }, 20000);
+  };
+
+  ["pointerdown", "keydown", "input", "change"].forEach(type =>
+    document.addEventListener(type, schedule, true)
+  );
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") schedule();
+    else stop();
+  });
+  save();
+  schedule();
+})();
+
+
+
+// ARSHA_CONNECTION_AND_HISTORY_V1
+async function updateSystemStatus() {
+  const status = document.querySelector("header .status");
+  if (!status) return;
+  status.textContent = "در حال بررسی اتصال...";
+  try {
+    const response = await fetchWithCloudAuth("/health", { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    status.textContent = "سرور متصل • کلید API: " +
+      (data.api_key_configured ? "موجود" : "تنظیم‌نشده") +
+      " • مدل: " + (data.model || "نامشخص");
+    status.dataset.connection = "connected";
+  } catch (error) {
+    status.textContent = "اتصال به سرور برقرار نیست";
+    status.dataset.connection = "disconnected";
+    console.warn("ARSHA health check:", error);
+  }
+}
+
+async function restoreChatHistory() {
+  try {
+    const response = await fetchWithCloudAuth("/history", { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data.history) || !data.history.length) return;
+    const chat = document.getElementById("chat");
+    chat.textContent = "";
+    for (const item of data.history) {
+      if (!item || !["user", "assistant"].includes(item.role) ||
+          typeof item.content !== "string") continue;
+      addChatMessage(item.role, item.content);
+    }
+  } catch (error) {
+    console.warn("ARSHA history restore:", error);
+  }
+}
+
+updateSystemStatus().then(restoreChatHistory);
+window.addEventListener("online", updateSystemStatus);
+window.addEventListener("offline", () => {
+  const status = document.querySelector("header .status");
+  if (status) status.textContent = "اینترنت دستگاه قطع است";
+});
+</script>
+</body>
+</html>

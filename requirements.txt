@@ -1,0 +1,6 @@
+Flask
+edge-tts
+requests
+python-dotenv
+beautifulsoup4
+gunicorn
