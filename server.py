@@ -168,7 +168,7 @@ app = Flask(__name__)
 # سقف درخواست از ارسال تصادفی بدنه‌های بسیار بزرگ جلوگیری می‌کند.
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 CHAT_LOCK = threading.RLock()
-MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+MODEL = os.getenv("OPENROUTER_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
 
 
 
@@ -204,7 +204,7 @@ NAME = memory["name"]
 TITLE = memory["title"]
 CREATOR = memory["creator"]
 API_KEY = os.getenv("OPENROUTER_API_KEY")
-URL = "https://openrouter.ai/api/v1/chat/completions"
+URL = os.getenv("AI_CHAT_COMPLETIONS_URL", "https://1xai.ir/v1/chat/completions").strip()
 HISTORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chat_history.json")
 
 def history_text(content):
@@ -526,7 +526,7 @@ def chat():
         return jsonify({"reply": answer})
 
     except Exception as error:
-        print("خطای واقعی OpenRouter:", repr(error))
+        print("خطای واقعی سرویس هوش مصنوعی:", repr(error))
         if isinstance(error, requests.HTTPError) and error.response is not None:
             print("پاسخ سرویس:", error.response.text[:1000])
         if len(messages) > history_start:
